@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_invalid_hmac.py::test_invalid_hmac_is_rejected 
+Transaction ID: 2f6839668e89be80
+Invalid HMAC response: HTTP 401
+Response body: {"detail":"HMAC validation failed"}
+
+PASS: Invalid HMAC signature was rejected.
+PASS: Server returned HTTP 401 Unauthorized.
+PASS: Transaction update was not accepted.
+PASSED
+
+============================== 1 passed in 0.69s ==============================

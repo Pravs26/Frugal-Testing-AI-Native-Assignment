@@ -1,0 +1,25 @@
+Launching Chromium...
+Opening Canvas testbed...
+Waiting for active target using requestAnimationFrame...
+Canvas pixel state history: ['loading-gray', 'loading-gray', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green', 'active-green']
+First 10 pixel samples: [{'state': 'loading-gray', 'rgb': [113, 113, 113, 255], 'time': 778.6999999880791}, {'state': 'loading-gray', 'rgb': [113, 113, 113, 255], 'time': 785.3000000119209}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 797.8000000119209}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 810.8000000119209}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 827.6999999880791}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 844.1999999880791}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 868.0999999642372}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 884.5999999642372}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 894.6999999880791}, {'state': 'active-green', 'rgb': [0, 200, 83, 255], 'time': 913.3000000119209}]
+PASS: Gray loading pixel was observed before green active pixel.
+Initial Canvas target: {'minX': 256, 'minY': 131, 'maxX': 373, 'maxY': 208, 'centerX': 314.5, 'centerY': 169.5, 'frameCount': 1, 'sawGrayLoading': True, 'movement': None}
+Animation frames checked: 1
+Gray loading pixels observed: True
+Calculated browser coordinates: {'x': 634.465625, 'y': 315.1958333333333, 'scaleX': 1.00625, 'scaleY': 1.011111111111111}
+Pixel validation: {'isGreen': True, 'pixel': [0, 200, 83, 255], 'timestamp': 1353.800000011921}
+Time from pixel validation to action start: 61.7 ms
+Action: Hover over detected target
+Action: Drag 15 Canvas pixels horizontally
+Waiting for updated target using requestAnimationFrame...
+Updated Canvas target: {'minX': 271, 'minY': 131, 'maxX': 388, 'maxY': 208, 'centerX': 329.5, 'centerY': 169.5, 'frameCount': 2, 'sawGrayLoading': True, 'movement': 15}
+Detected horizontal movement: 15.0
+Updated browser coordinates: {'x': 649.559375, 'y': 315.1958333333333, 'scaleX': 1.00625, 'scaleY': 1.011111111111111}
+Action: Click the recalculated target
+Final application state: {'balance': 990, 'currentState': 'active', 'offsetX': 30}
+PASS: Click action processed by the application.
+PASS: Balance decreased from 1000 to 990.
+PASS: Browser-side requestAnimationFrame pixel detection succeeded.
+PASS: Target moved exactly 15 Canvas pixels.
+Screenshot saved to evidence/Q1_request_animation_frame.png

@@ -1,0 +1,46 @@
+Launching Chromium...
+Opening Canvas testbed...
+WebSocket interception started.
+Waiting for active Canvas pixel...
+Incoming message intercepted. Planned delay: 1000 ms
+Forwarded: {'message': '{"type": "state", "state": "loading", "offsetX": 0, "balance": 1000}', 'planned_delay_ms': 1000, 'actual_elapsed_ms': 1012.19}
+Incoming message intercepted. Planned delay: 1000 ms
+Forwarded: {'message': '{"type": "state", "state": "active", "offsetX": 0, "balance": 1000}', 'planned_delay_ms': 1000, 'actual_elapsed_ms': 1009.63}
+Pixel validation successful: {'color': 'rgb(0,190,79)', 'elapsed_ms': 2067.399999976158}
+Time from pixel validation to action gate: 31.8 ms
+Action 1: Hover
+Action 2: Drag 15 pixels horizontally
+Action 3: Click
+Incoming message intercepted. Planned delay: 2000 ms
+Action-chain execution time: 50.66 ms
+Total time from pixel validation to completion: 86.8 ms
+PASS: Action chain started within the 30-100 ms window after pixel validation.
+INFO: Action chain completion time: 86.8 ms.
+Incoming message intercepted. Planned delay: 3000 ms
+Forwarded: {'message': '{"type": "state", "state": "active", "offsetX": 15, "balance": 1000}', 'planned_delay_ms': 2000, 'actual_elapsed_ms': 2017.02}
+Forwarded: {'message': '{"type": "state", "state": "active", "offsetX": 15, "balance": 990}', 'planned_delay_ms': 3000, 'actual_elapsed_ms': 3003.79}
+Four server messages forwarded successfully.
+
+Final intercepted message log:
+[
+    {
+        "message": "{\"type\": \"state\", \"state\": \"loading\", \"offsetX\": 0, \"balance\": 1000}",
+        "planned_delay_ms": 1000,
+        "actual_elapsed_ms": 1012.19
+    },
+    {
+        "message": "{\"type\": \"state\", \"state\": \"active\", \"offsetX\": 0, \"balance\": 1000}",
+        "planned_delay_ms": 1000,
+        "actual_elapsed_ms": 1009.63
+    },
+    {
+        "message": "{\"type\": \"state\", \"state\": \"active\", \"offsetX\": 15, \"balance\": 1000}",
+        "planned_delay_ms": 2000,
+        "actual_elapsed_ms": 2017.02
+    },
+    {
+        "message": "{\"type\": \"state\", \"state\": \"active\", \"offsetX\": 15, \"balance\": 990}",
+        "planned_delay_ms": 3000,
+        "actual_elapsed_ms": 3003.79
+    }
+]

@@ -1,0 +1,45 @@
+Launching Chromium...
+Opening Canvas testbed...
+Intercepting WebSocket messages...
+Waiting for initial connection and active state...
+SERVER RESPONSE 1 RECEIVED BY PROXY
+Message added to delay queue.
+Message 1: Fibonacci delay = 1000 ms
+Message 1 delivered to browser.
+SERVER RESPONSE 2 RECEIVED BY PROXY
+Message added to delay queue.
+Message 2: Fibonacci delay = 1000 ms
+Message 2 delivered to browser.
+Canvas is active. Sending five additional interactions...
+Waiting for all seven delayed messages...
+SERVER RESPONSE 3 RECEIVED BY PROXY
+Message added to delay queue.
+Message 3: Fibonacci delay = 2000 ms
+SERVER RESPONSE 4 RECEIVED BY PROXY
+Message added to delay queue.
+SERVER RESPONSE 5 RECEIVED BY PROXY
+Message added to delay queue.
+SERVER RESPONSE 6 RECEIVED BY PROXY
+Message added to delay queue.
+SERVER RESPONSE 7 RECEIVED BY PROXY
+Message added to delay queue.
+Message 3 delivered to browser.
+Message 4: Fibonacci delay = 3000 ms
+Message 4 delivered to browser.
+Message 5: Fibonacci delay = 5000 ms
+Message 5 delivered to browser.
+Message 6: Fibonacci delay = 8000 ms
+Message 6 delivered to browser.
+Message 7: Fibonacci delay = 8000 ms
+Message 7 delivered to browser.
+
+--- FIBONACCI NETWORK DELAY RESULTS ---
+Messages received by proxy: 7
+Messages delivered: 7
+Expected delay sequence: [1000, 1000, 2000, 3000, 5000, 8000, 8000]
+Maximum configured delay: 8000 ms
+
+PASS: Seven messages received by proxy.
+PASS: Seven messages delivered sequentially.
+PASS: Fibonacci delay sequence verified.
+PASS: Maximum delay capped at 8000 ms.

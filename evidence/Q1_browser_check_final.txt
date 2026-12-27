@@ -1,0 +1,5 @@
+Launching Chromium...
+Chromium launched successfully.
+New browser page created.
+Page title: Frugal Testing - Canvas Streaming Testbed
+Browser closed successfully.

@@ -1,0 +1,11 @@
+--- FIBONACCI NETWORK DELAY RESULTS ---
+
+Messages received by proxy: 7
+Messages delivered: 7
+Expected delay sequence: [1000, 1000, 2000, 3000, 5000, 8000, 8000]
+Maximum configured delay: 8000 ms
+
+PASS: Seven messages received by proxy.
+PASS: Seven messages delivered sequentially.
+PASS: Fibonacci delay sequence verified.
+PASS: Maximum delay capped at 8000 ms.

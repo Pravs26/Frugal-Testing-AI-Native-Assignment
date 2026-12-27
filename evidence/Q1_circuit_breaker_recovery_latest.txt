@@ -1,0 +1,24 @@
+Launching Chromium...
+Opening Canvas testbed...
+Active target detected: {'minX': 271, 'minY': 131, 'maxX': 388, 'maxY': 208, 'centerX': 329.5, 'centerY': 169.5}
+
+Interaction attempt: 1
+Detected target: {'minX': 271, 'minY': 131, 'maxX': 388, 'maxY': 208, 'centerX': 329.5, 'centerY': 169.5}
+Calculated screen coordinates: {'x': 649.559375, 'y': 315.1958333333333, 'scaleX': 1.00625, 'scaleY': 1.011111111111111}
+FAULT INJECTION: Deliberately using an incorrect stale coordinate.
+Interaction error: Expected target movement was not detected. Possible stale coordinate or repaint delay.
+Circuit breaker: failure 1/3
+Recovery: Recalculating target coordinates before retry.
+
+Interaction attempt: 2
+Detected target: {'minX': 271, 'minY': 131, 'maxX': 388, 'maxY': 208, 'centerX': 329.5, 'centerY': 169.5}
+Calculated screen coordinates: {'x': 649.559375, 'y': 315.1958333333333, 'scaleX': 1.00625, 'scaleY': 1.011111111111111}
+RECOVERY: Using freshly calculated target coordinates.
+Circuit breaker: CLOSED - interaction successful.
+PASS: Target position verified after interaction.
+
+FINAL RESULT: PASS
+Circuit breaker detected the injected stale coordinate, recalculated, and recovered.
+Final circuit state: CLOSED
+Final failure count: 0
+Screenshot saved to evidence/Q1_circuit_breaker.png

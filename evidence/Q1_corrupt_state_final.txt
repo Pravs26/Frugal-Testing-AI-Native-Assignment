@@ -1,0 +1,19 @@
+Launching Chromium...
+Opening Canvas testbed...
+Intercepting the real WebSocket connection...
+Waiting for frontend validation...
+FAULT INJECTION: Sending corrupted balance.
+Original balance: 950
+Injected value: 1e+7
+
+--- CORRUPTED STATE TEST RESULTS ---
+Injected value: 1e+7
+Exception type: TypeError
+Error message: Invalid balance received: 1e+7
+Frontend status: State rejected: Invalid balance received: 1e+7
+Original balance: 950
+Application balance: 950
+
+PASS: Corrupted mathematical state was rejected.
+PASS: Original balance remained unchanged.
+Screenshot saved to evidence/Q1_corrupted_state_rejection.png

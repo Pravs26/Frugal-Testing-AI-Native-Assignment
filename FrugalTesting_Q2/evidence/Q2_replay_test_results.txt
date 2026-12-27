@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_replay_attack.py::test_identical_request_is_rejected_as_replay 
+Transaction ID: 6d9b6159f0725e6f
+Challenge token received: True
+Server timestamp: 1798218607800086
+Salt sequence received: True
+
+Original PUT: ACCEPTED (HTTP 200)
+Replay response: HTTP 409
+Time between first PUT completion and replay dispatch: 0.008 ms
+
+========== Q2 REPLAY TEST RESULTS ==========
+PASS: Initial POST created a transaction.
+PASS: Server challenge and timestamp extracted.
+PASS: HMAC-SHA512 signature generated.
+PASS: Original PUT accepted with HTTP 200.
+PASS: Identical replay rejected with HTTP 409.
+PASS: Replay dispatch gap was within 150 ms.
+PASS: High-risk replay alert recorded.
+============================================
+PASSED
+
+============================== 1 passed in 0.09s ==============================

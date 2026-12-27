@@ -1,0 +1,54 @@
+Q1 - PIXEL VALIDATION AND CHAINED ACTIONS
+
+Project: Frugal Testing - Dynamic HTML5 Canvas Testbed
+Operating System: Windows 11
+Python: 3.12.10
+VS Code: 1.150.0
+Playwright: 1.66.1
+WebSockets: 17.4
+Pytest: 9.2.0
+Browser: Chromium
+
+TEST EXECUTION:
+Command: python .\tests\test_canvas_race.py
+
+TEST RESULTS:
+
+1. Chromium launched successfully.
+2. Canvas testbed opened successfully.
+3. WebSocket interception started.
+4. Incoming WebSocket messages were intercepted.
+5. Pixel validation detected the active green Canvas element.
+   Detected pixel color: rgb(0,200,83)
+6. The test waited approximately 30 ms after pixel validation.
+7. Hover action executed.
+8. Drag action executed with a 15-pixel horizontal movement.
+9. Click action executed.
+10. Action-chain execution time: 39.59 ms.
+11. Total time from pixel validation to completion: 79.9 ms.
+12. Required timing window: 30-100 ms.
+13. Three server messages were successfully forwarded.
+
+WEBSOCKET DELAY OBSERVATIONS:
+
+Message 1:
+Planned delay: 1000 ms
+Actual elapsed time: 999.03 ms
+
+Message 2:
+Planned delay: 1000 ms
+Actual elapsed time: 1012.36 ms
+
+Message 3:
+Planned delay: 2000 ms
+Actual elapsed time: 1999.73 ms
+
+FINAL OBSERVATION:
+
+The Canvas pixel validation succeeded. The chained Hover, Drag, and Click actions completed within the required 30-100 ms timing window. WebSocket messages were intercepted, delayed, and forwarded successfully.
+
+RESULT:
+PASS - Pixel validation and chained action timing test completed successfully.
+
+NOTE:
+This evidence records the successful test execution. Coordinate recalibration, circuit-breaker handling, and corrupted-state injection are separate Q1 tasks that are not yet completed.

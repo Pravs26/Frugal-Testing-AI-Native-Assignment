@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frugal Testing - Canvas Streaming Testbed</title>
+
+    <style>
+        body {
+            background: #171923;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 25px;
+        }
+
+        canvas {
+            background: #252a35;
+            border: 2px solid #687386;
+            display: block;
+            margin: 25px auto;
+        }
+
+        .info {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Dynamic HTML5 Canvas Testbed</h2>
+
+    <p class="info">
+        Live WebSocket updates and pixel-based interaction testing
+    </p>
+
+    <canvas id="streamCanvas" width="640" height="360"></canvas>
+
+    <p id="connectionStatus">Connecting to WebSocket...</p>
+
+    <script>
+        const canvas = document.getElementById("streamCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const CELL = {
+            x: 240,
+            y: 130,
+            width: 120,
+            height: 80
+        };
+
+        const COLORS = {
+            loading: "#777777",
+            active: "#00c853",
+            selected: "#ffca28",
+            background: "#252a35"
+        };
+
+        let currentState = "loading";
+        let offsetX = 0;
+        let balance = 1000;
+        let ws = null;
+
+        let pointerStart = null;
+        let pointerMoved = false;
+        window.getCanvasTestState = function () {
+    return {
+        balance: balance,
+        currentState: currentState,
+        offsetX: offsetX
+    };
+};
+       
+
+        function drawCanvas() {
+            ctx.fillStyle = COLORS.background;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "18px Arial";
+            ctx.fillText("Live Data Grid", 25, 35);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "13px Arial";
+            ctx.fillText("Target state: " + currentState, 25, 60);
+            ctx.fillText("Balance: " + balance, 25, 85);
+
+            const x = CELL.x + offsetX;
+
+            ctx.fillStyle = COLORS[currentState] || COLORS.loading;
+            ctx.fillRect(x, CELL.y, CELL.width, CELL.height);
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, CELL.y, CELL.width, CELL.height);
+
+            ctx.fillStyle = "#000000";
+            ctx.font = "16px Arial";
+            ctx.fillText(
+                currentState.toUpperCase(),
+                x + 25,
+                CELL.y + 45
+            );
+        }
+
+        function getCanvasCoordinates(event) {
+            const rect = canvas.getBoundingClientRect();
+
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            return {
+                x: (event.clientX - rect.left) * scaleX,
+                y: (event.clientY - rect.top) * scaleY
+            };
+        }
+
+        function isInsideTarget(point) {
+            const targetX = CELL.x + offsetX;
+
+            return (
+                point.x >= targetX &&
+                point.x <= targetX + CELL.width &&
+                point.y >= CELL.y &&
+                point.y <= CELL.y + CELL.height
+            );
+        }
+
+        function sendInteraction(action, details = {}) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: "interaction",
+                    action: action,
+                    ...details
+                }));
+            }
+        }
+
+        // Validate incoming mathematical state.
+        function validateBalance(value) {
+            if (
+                typeof value !== "number" ||
+                !Number.isFinite(value) ||
+                !Number.isInteger(value) ||
+                value < 0 ||
+                value > 1000000
+            ) {
+                throw new TypeError(
+                    `Invalid balance received: ${String(value)}`
+                );
+            }
+        }
+
+        // Structured exception boundary for incoming state.
+        function applyServerUpdate(data) {
+            try {
+                if (data.type === "state") {
+
+                    if (data.balance !== undefined) {
+                        validateBalance(data.balance);
+                    }
+
+                    currentState = data.state;
+                    offsetX = data.offsetX ?? offsetX;
+
+                    if (data.balance !== undefined) {
+                        balance = data.balance;
+                    }
+
+                    drawCanvas();
+                }
+
+                else if (data.type === "corrupt") {
+
+                    validateBalance(data.balance);
+
+                    balance = data.balance;
+                    drawCanvas();
+                }
+
+            } catch (error) {
+
+                window.lastStateError = {
+                    name: error.name,
+                    message: error.message,
+                    receivedValue: data.balance
+                };
+
+                const status =
+                    document.getElementById("connectionStatus");
+
+                status.textContent =
+                    "State rejected: " + error.message;
+
+                status.dataset.stateError = "true";
+
+                console.error(
+                    "STATE_VALIDATION_ERROR",
+                    window.lastStateError
+                );
+            }
+        }
+
+        function connectWebSocket() {
+            ws = new WebSocket("ws://127.0.0.1:8765");
+
+            ws.onopen = () => {
+                document.getElementById("connectionStatus")
+                    .textContent = "WebSocket connected";
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    applyServerUpdate(data);
+
+                    if (
+                        data.type === "state" &&
+                        data.state === "loading"
+                    ) {
+                        requestAnimationFrame(() => {
+                            if (ws.readyState === WebSocket.OPEN) {
+                                ws.send(JSON.stringify({
+                                    type: "activate"
+                                }));
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.error("Invalid server message:", error);
+                }
+            };
+
+            ws.onclose = () => {
+                document.getElementById("connectionStatus")
+                    .textContent = "WebSocket disconnected";
+            };
+
+            ws.onerror = (error) => {
+                console.error("WebSocket error:", error);
+            };
+        }
+
+        canvas.addEventListener("pointermove", (event) => {
+            const point = getCanvasCoordinates(event);
+
+            canvas.style.cursor =
+                isInsideTarget(point) ? "pointer" : "default";
+
+            if (pointerStart) {
+                const distance = Math.abs(point.x - pointerStart.x);
+
+                if (distance > 2) {
+                    pointerMoved = true;
+                }
+            }
+        });
+
+        canvas.addEventListener("pointerdown", (event) => {
+            const point = getCanvasCoordinates(event);
+
+            if (currentState !== "active" || !isInsideTarget(point)) {
+                return;
+            }
+
+            pointerStart = point;
+            pointerMoved = false;
+
+            canvas.setPointerCapture(event.pointerId);
+        });
+
+        canvas.addEventListener("pointerup", (event) => {
+            if (!pointerStart) {
+                return;
+            }
+
+            const point = getCanvasCoordinates(event);
+
+            const deltaX = Math.round(point.x - pointerStart.x);
+            const deltaY = Math.round(point.y - pointerStart.y);
+
+            if (pointerMoved) {
+                sendInteraction("drag", {
+                    deltaX: deltaX,
+                    deltaY: deltaY
+                });
+            } else {
+                sendInteraction("click", {
+                    x: point.x,
+                    y: point.y
+                });
+
+                currentState = "selected";
+                drawCanvas();
+            }
+
+            pointerStart = null;
+            pointerMoved = false;
+        });
+
+        canvas.addEventListener("pointercancel", () => {
+            pointerStart = null;
+            pointerMoved = false;
+        });
+
+        drawCanvas();
+        connectWebSocket();
+    </script>
+</body>
+</html>

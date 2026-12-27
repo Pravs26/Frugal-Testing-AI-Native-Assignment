@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LAP\FrugalTesting_Q1\FrugalTesting_Q2
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/test_invalid_challenge.py::test_invalid_challenge_token_is_rejected 
+Transaction ID: 848f595394926814
+Invalid challenge response: HTTP 401
+Response body: {"detail":"Invalid challenge token"}
+
+PASS: Modified challenge token was rejected.
+PASS: Server returned HTTP 401 Unauthorized.
+PASS: Transaction update was not accepted.
+PASSED
+tests/test_invalid_hmac.py::test_invalid_hmac_is_rejected 
+Transaction ID: 27d46d8d084df964
+Invalid HMAC response: HTTP 401
+Response body: {"detail":"HMAC validation failed"}
+
+PASS: Invalid HMAC signature was rejected.
+PASS: Server returned HTTP 401 Unauthorized.
+PASS: Transaction update was not accepted.
+PASSED
+tests/test_replay_attack.py::test_identical_request_is_rejected_as_replay 
+Transaction ID: f51a4e8e2557db10
+Challenge token received: True
+Server timestamp: 1798283409937200
+Salt sequence received: True
+
+Original PUT: ACCEPTED (HTTP 200)
+Replay response: HTTP 409
+Time between first PUT completion and replay dispatch: 0.020 ms
+
+========== Q2 REPLAY TEST RESULTS ==========
+PASS: Initial POST created a transaction.
+PASS: Server challenge and timestamp extracted.
+PASS: HMAC-SHA512 signature generated.
+PASS: Original PUT accepted with HTTP 200.
+PASS: Identical replay rejected with HTTP 409.
+PASS: Replay dispatch gap was within 150 ms.
+PASS: High-risk replay alert recorded.
+============================================
+PASSED
+
+============================== 3 passed in 0.33s ==============================
